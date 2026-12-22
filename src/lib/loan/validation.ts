@@ -14,6 +14,17 @@ import {
   usDateToIso,
 } from "@/lib/validation";
 
+/**
+ * Minimum requirements for a loan. The backend (signal-crest-be) enforces the same rules;
+ * checking them here tells the applicant on the step itself instead of after Submit.
+ * Keep both in step.
+ */
+export const ELIGIBILITY = {
+  minAgeYears: 18,
+  minMonthlyNetIncome: 1000,
+  minMonthsEmployed: 3,
+} as const;
+
 // Freshway: letters, spaces, hyphens and apostrophes, 1–50 characters.
 const NAME_RE = /^[A-Za-z][A-Za-z' -]*$/;
 const blank = (v: string) => v.trim() === "";
@@ -61,7 +72,8 @@ const validators: { [S in SectionKey]: Validator<S> } = {
     if (blank(v.dateOfBirth)) e.dateOfBirth = "Please enter your date of birth.";
     else if (!dob) e.dateOfBirth = "Enter a valid date as MM/DD/YYYY, like 04/18/1990.";
     else if (dob >= todayIso()) e.dateOfBirth = "Date of birth must be in the past.";
-    else if (ageOn(dob) < 18) e.dateOfBirth = "You must be at least 18 years old to apply.";
+    else if (ageOn(dob) < ELIGIBILITY.minAgeYears)
+      e.dateOfBirth = `You must be at least ${ELIGIBILITY.minAgeYears} years old to apply.`;
     else if (ageOn(dob) > 110) e.dateOfBirth = "Please check the year of your date of birth.";
 
     choose(e, "gender", v.gender, "a gender");
@@ -106,7 +118,9 @@ const validators: { [S in SectionKey]: Validator<S> } = {
     const e: FieldErrors = {};
     requireText(e, "employerName", v.employerName, "your employer or income source");
     requireText(e, "employmentPosition", v.employmentPosition, "your position or job title");
-    months(e, "monthsEmployed", v.monthsEmployed, "how long you have been employed", 1, 1000);
+    months(e, "monthsEmployed", v.monthsEmployed, "how long you have been employed", 0, 1000);
+    if (!e.monthsEmployed && Number(v.monthsEmployed) < ELIGIBILITY.minMonthsEmployed)
+      e.monthsEmployed = `You must have been employed for at least ${ELIGIBILITY.minMonthsEmployed} months to apply.`;
     if (blank(v.workPhone)) e.workPhone = "Please enter a work phone number.";
     else if (!isValidUsPhone(v.workPhone)) e.workPhone = "Enter a valid 10-digit US phone number.";
     choose(e, "incomeSource", v.incomeSource, "your main source of income");
@@ -114,7 +128,8 @@ const validators: { [S in SectionKey]: Validator<S> } = {
     const income = parseAmount(v.monthlyNetIncome);
     if (blank(v.monthlyNetIncome)) e.monthlyNetIncome = "Please enter your monthly take-home income.";
     else if (Number.isNaN(income)) e.monthlyNetIncome = "Enter a dollar amount, like 3200.";
-    else if (income < 1) e.monthlyNetIncome = "Monthly income must be at least $1.";
+    else if (income < ELIGIBILITY.minMonthlyNetIncome)
+      e.monthlyNetIncome = `Your monthly take-home income must be at least $${ELIGIBILITY.minMonthlyNetIncome.toLocaleString("en-US")} to apply.`;
     else if (income > 999_999) e.monthlyNetIncome = "Monthly income must be $999,999 or less. Enter monthly, not yearly, income.";
 
     choose(e, "payFrequency", v.payFrequency, "how often you are paid");

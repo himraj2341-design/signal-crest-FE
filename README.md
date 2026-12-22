@@ -89,6 +89,9 @@ src/
   exactly **Submit**, with an unchecked checkbox. If the text can't be loaded, Submit stays disabled.
 - `trustedFormCertificateUrl` is read from the `xxTrustedFormCertUrl` hidden input, which stays empty until
   the TrustedForm script is installed. Nothing is fabricated.
+- The minimum requirements (age 18+, monthly take-home income of at least $1,000, at least 3 months
+  employed) are checked on their own steps. They live in `ELIGIBILITY` in `src/lib/loan/validation.ts`
+  and must match the backend's rules, which it enforces again.
 - Submit sends the payload once (double clicks are ignored). Outcomes:
 
   | Backend answer | What the consumer sees |
@@ -96,6 +99,7 @@ src/
   | 200 accepted | Sent to `redirectUrl` (http/https only), or a "received" screen |
   | 200 declined / duplicate / unknown status | Final "no match" / "already have it" screen |
   | 400 | The step with the field opens, the server's message shows on that field |
+  | 403 (`nonUsIp` / `nonResidentialIp`) | Message above the buttons: US home or mobile connections only, turn off any VPN or proxy; details kept |
   | 429, 502, 503 | Message above the buttons; details kept so they can try again later |
   | 504, lost connection, no answer after 95 s | "Still being processed" screen, **no way to resubmit** |
 

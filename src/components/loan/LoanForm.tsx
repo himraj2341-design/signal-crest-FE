@@ -34,6 +34,19 @@ const RETRY_MESSAGES = {
 } as const;
 
 /**
+ * 403: the connection, not the application, was refused. Waiting won't help, but turning off
+ * a VPN or proxy, or switching to home Wi-Fi or mobile data, can. Details stay on the page.
+ */
+const IP_MESSAGES = {
+  nonUsIp:
+    "We can only accept applications from within the United States. If you're in the US and using a VPN or proxy, turn it off and submit again.",
+  nonResidentialIp:
+    "We can only accept applications sent from a home or mobile internet connection. Please turn off any VPN or proxy, or switch to home Wi-Fi or mobile data, and submit again.",
+  unknown:
+    "We can only accept applications from a home or mobile internet connection in the United States. Please turn off any VPN or proxy and submit again.",
+} as const;
+
+/**
  * Multi-step loan application.
  *
  * Privacy rules this component follows:
@@ -178,6 +191,9 @@ export function LoanForm() {
           // moveTo is blocked while submitting; release the lock first.
           submittingRef.current = false;
           showServerErrors(result);
+          break;
+        case "ipNotAllowed":
+          setSubmitError(IP_MESSAGES[result.reason ?? "unknown"]);
           break;
         case "rateLimited":
           setSubmitError(RETRY_MESSAGES.rateLimited);

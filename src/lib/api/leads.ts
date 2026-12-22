@@ -1,6 +1,7 @@
 import type {
   ApiEnvelope,
   LeadDecisionData,
+  LeadIpRejectionData,
   LeadSubmissionResult,
   LeadValidationData,
 } from "@/types/api";
@@ -91,6 +92,17 @@ export async function submitLead(payload: LoanApplicationPayload): Promise<LeadS
         kind: "invalid",
         errors: Array.isArray(body?.data?.errors) ? body.data.errors : [],
         message: body?.message ?? "",
+        requestId,
+      };
+    }
+    case 403: {
+      // Our backend answers 403 only when the visitor's IP is outside the US or is a VPN,
+      // proxy, Tor exit or data center. Freshway's own 401/403 reach us as 502.
+      const body = await readEnvelope<LeadIpRejectionData>(response);
+      const reason = body?.data?.reason;
+      return {
+        kind: "ipNotAllowed",
+        reason: reason === "nonUsIp" || reason === "nonResidentialIp" ? reason : undefined,
         requestId,
       };
     }
