@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const PROCESS = [
-  { title: "Tell us about yourself", body: "Six short steps covering you, your home, your request, your income and your bank." },
+  { title: "Tell us about yourself", body: "Five short steps covering you, your home, your request, your income and your bank." },
   { title: "Review everything", body: "See all of your answers on one screen and edit anything before you submit." },
   { title: "Get matched", body: "Your request is reviewed against lenders' criteria to find options that may fit." },
 ];

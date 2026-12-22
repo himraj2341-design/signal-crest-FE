@@ -59,7 +59,7 @@ src/
               LeadGeneration, Partnerships, Contact, ContactForm, SectionHeading
     loan/     LoanForm (state + navigation), FormProgress, ReviewStep, FieldGroup,
               PersonalInformation, AddressInformation, LoanInformation,
-              EmploymentInformation, BankingInformation, ConsentInformation (optional offers),
+              EmploymentInformation, BankingInformation,
               SubmissionConsent (consent + acknowledgment), SubmissionOutcome, useConsentLanguage
     ui/       Logo, Button, Container, Eyebrow, Reveal, WaveLines
     ui/form/  FieldShell, TextField, TextAreaField, SelectField, ChoiceGroup, CheckboxField
@@ -115,7 +115,7 @@ src/
 
 - Backend URL for production (`NEXT_PUBLIC_API_BASE_URL`) and this site's domain in the backend's `CORS_ORIGINS`.
 - Lawyer-approved consent text in the backend's `CONSENT_LANGUAGE` (with the real brand name and partner list
-  URL), and wording for the four opt-in checkboxes.
+  URL).
 - TrustedForm account / script.
 - Business contact details (email, phone, address) if they should appear on the site.
 - Privacy policy and terms pages, plus any lending disclaimer for the footer.

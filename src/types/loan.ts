@@ -33,13 +33,11 @@ type Choice<T extends string> = T | "";
 // ── Step 1 ───────────────────────────────────────────────
 export interface PersonalInformation {
   firstName: string;
-  middleName: string;
   lastName: string;
   email: string;
   phone: string;
-  homePhone: string;
   ssn: string;
-  dateOfBirth: string; // YYYY-MM-DD
+  dateOfBirth: string; // MM/DD/YYYY as typed; the payload converts it to YYYY-MM-DD
   gender: Choice<Gender>;
   driversLicense: string;
   driversLicenseState: string;
@@ -50,7 +48,6 @@ export interface PersonalInformation {
 // ── Step 2 ───────────────────────────────────────────────
 export interface AddressInformation {
   address1: string;
-  address2: string;
   city: string;
   state: string;
   postalCode: string;
@@ -63,9 +60,7 @@ export interface LoanInformation {
   loanAmount: string;
   loanPurpose: Choice<LoanPurpose>;
   creditRating: Choice<CreditRating>;
-  debtAmount: string;
   ownVehicle: YesNo;
-  hasCosigner: YesNo;
 }
 
 // ── Step 4 ───────────────────────────────────────────────
@@ -73,13 +68,7 @@ export interface EmploymentInformation {
   employerName: string;
   employmentPosition: string;
   monthsEmployed: string;
-  employmentHireDate: string;
   workPhone: string;
-  workPhoneExtension: string;
-  employerAddress: string;
-  employerCity: string;
-  employerState: string;
-  employerPostalCode: string;
   incomeSource: Choice<IncomeSource>;
   monthlyNetIncome: string;
   payFrequency: Choice<PayFrequency>;
@@ -97,12 +86,8 @@ export interface BankingInformation {
   monthsAtBank: string;
 }
 
-// ── Step 6 ───────────────────────────────────────────────
+// ── Review screen (consent) and page metadata ────────────
 export interface ConsentInformation {
-  debtOptIn: boolean;
-  creditScoreOptIn: boolean;
-  creditRepairOptIn: boolean;
-  creditReportOptIn: boolean;
   /**
    * Only ever set by the consumer ticking the consent box on the review screen, next to
    * the backend's consent text. consentLanguage, consentAt, ipAddress and userAgent are
@@ -144,11 +129,9 @@ export interface StepProps<S extends SectionKey> {
  */
 export interface LoanApplicationPayload {
   firstName: string;
-  middleName?: string;
   lastName: string;
   email: string;
   phone: string;
-  homePhone?: string;
   ssn: string;
   dateOfBirth: string;
   gender: Gender;
@@ -158,7 +141,6 @@ export interface LoanApplicationPayload {
   bestTimeToCall?: string;
 
   address1: string;
-  address2?: string;
   city: string;
   state: string;
   postalCode: string;
@@ -168,20 +150,12 @@ export interface LoanApplicationPayload {
   loanAmount: number;
   loanPurpose: LoanPurpose;
   creditRating: CreditRating;
-  debtAmount?: number;
   ownVehicle: boolean;
-  hasCosigner?: boolean;
 
   employerName: string;
   employmentPosition: string;
   monthsEmployed: number;
-  employmentHireDate?: string;
   workPhone: string;
-  workPhoneExtension?: string;
-  employerAddress?: string;
-  employerCity?: string;
-  employerState?: string;
-  employerPostalCode?: string;
   incomeSource: IncomeSource;
   monthlyNetIncome: number;
   payFrequency: PayFrequency;
@@ -195,10 +169,6 @@ export interface LoanApplicationPayload {
   directDeposit: boolean;
   monthsAtBank: number;
 
-  debtOptIn?: boolean;
-  creditScoreOptIn?: boolean;
-  creditRepairOptIn?: boolean;
-  creditReportOptIn?: boolean;
   consent: true;
   trustedFormCertificateUrl?: string;
   landingPageUrl: string;

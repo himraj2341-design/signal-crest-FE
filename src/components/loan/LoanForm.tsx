@@ -17,7 +17,6 @@ import { AddressInformation } from "@/components/loan/AddressInformation";
 import { LoanInformation } from "@/components/loan/LoanInformation";
 import { EmploymentInformation } from "@/components/loan/EmploymentInformation";
 import { BankingInformation } from "@/components/loan/BankingInformation";
-import { ConsentInformation } from "@/components/loan/ConsentInformation";
 import { ReviewStep } from "@/components/loan/ReviewStep";
 import { SubmissionConsent } from "@/components/loan/SubmissionConsent";
 import { SubmissionOutcome, type Outcome } from "@/components/loan/SubmissionOutcome";
@@ -285,7 +284,7 @@ export function LoanForm() {
               ? "Check your details before submitting. Sensitive numbers are partly hidden."
               : current?.description}
           </p>
-          {!onReview && step < REVIEW_STEP - 1 ? (
+          {!onReview ? (
             <p className="mt-4 text-xs text-muted">
               Fields marked <span className="font-bold text-marigold-600">*</span> are required. Others are optional.
             </p>
@@ -307,7 +306,6 @@ export function LoanForm() {
             {step === 2 && <LoanInformation values={data.loan} errors={errors} update={updateSection("loan")} />}
             {step === 3 && <EmploymentInformation values={data.employment} errors={errors} update={updateSection("employment")} />}
             {step === 4 && <BankingInformation values={data.banking} errors={errors} update={updateSection("banking")} />}
-            {step === 5 && <ConsentInformation values={data.consent} errors={errors} update={updateSection("consent")} />}
             {onReview && (
               <>
                 <ReviewStep data={data} onEdit={moveTo} />

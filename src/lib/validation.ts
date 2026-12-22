@@ -58,6 +58,26 @@ export function parseAmount(value: string): number {
   return Number(cleaned);
 }
 
+/** Formats a date as MM/DD/YYYY while typing. Also accepts "4/8/1990" and browser autofill's "1990-04-08". */
+export function formatUsDate(value: string): string {
+  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+  if (iso) return `${iso[2]}/${iso[3]}/${iso[1]}`;
+  // A single-digit month or day followed by "/" gets its leading zero.
+  const parts = value.split("/");
+  const digits = digitsOnly(parts.map((part, i) => (i < 2 && i < parts.length - 1 && part.length === 1 ? `0${part}` : part)).join("")).slice(0, 8);
+  return [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4)].filter(Boolean).join("/");
+}
+
+/** "04/18/1990" → "1990-04-18"; "" when incomplete or not a real calendar date. */
+export function usDateToIso(value: string): string {
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value.trim());
+  if (!match) return "";
+  const [, mm, dd, yyyy] = match;
+  const date = new Date(Date.UTC(Number(yyyy), Number(mm) - 1, Number(dd)));
+  const iso = `${yyyy}-${mm}-${dd}`;
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === iso ? iso : "";
+}
+
 /** Local YYYY-MM-DD for "today" — used to compare with <input type="date"> values. */
 export function todayIso(): string {
   const now = new Date();

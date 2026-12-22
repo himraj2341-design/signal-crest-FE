@@ -58,16 +58,16 @@ const sections: LegalSectionDef[] = [
         </P>
         <H3>Information you provide</H3>
         <UL>
-          <LI title="Identity and contact details:">first, middle and last name, email address, mobile and home phone numbers, and your preferred time to be called.</LI>
+          <LI title="Identity and contact details:">first and last name, email address, mobile phone number, and your preferred time to be called.</LI>
           <LI title="Residential information:">street address, city, state, ZIP code, whether you own or rent, and how long you have lived there.</LI>
           <LI title="Date of birth.">Used to confirm that you are old enough to apply.</LI>
           <LI title="Social Security number,">where required for the type of application you submit.</LI>
           <LI title="Driver's license or state ID information,">including the issuing state, where required.</LI>
-          <LI title="Military status,">for example whether you are an active-duty service member or dependent.</LI>
-          <LI title="Employment and income information:">employer name and contact details, job title, time with your employer, income source, monthly take-home income, pay frequency and upcoming pay dates.</LI>
-          <LI title="Loan-related information:">requested loan amount and purpose, estimated credit rating, approximate unsecured debt, vehicle ownership and whether you have a co-signer.</LI>
+          <LI title="Military status:">whether you are on active duty in the military.</LI>
+          <LI title="Employment and income information:">employer name, work phone number, job title, time with your employer, income source, monthly take-home income, pay frequency and upcoming pay dates.</LI>
+          <LI title="Loan-related information:">requested loan amount and purpose, estimated credit rating and vehicle ownership.</LI>
           <LI title="Banking and financial account information,">where required: bank name, routing number, account number, account type, direct-deposit status and time with your bank.</LI>
-          <LI title="Consent records and communication preferences:">whether you checked a consent or acknowledgment box, the text of the disclosure you were shown, the time you agreed, and any optional offers you chose.</LI>
+          <LI title="Consent records:">whether you checked a consent or acknowledgment box, the text of the disclosure you were shown, and the time you agreed.</LI>
           <LI title="Business inquiry details:">if you use our business inquiry form, your name, work email, company and message.</LI>
         </UL>
         <H3>Information collected automatically</H3>

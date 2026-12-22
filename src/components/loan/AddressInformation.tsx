@@ -12,7 +12,6 @@ export function AddressInformation({ values: v, errors, update }: StepProps<"add
     <div className="space-y-8">
       <FieldGroup title="Home address">
         <TextField id="address1" label="Street address" autoComplete="address-line1" maxLength={100} value={v.address1} onChange={(x) => update("address1", x)} error={errors.address1} required className="sm:col-span-2" />
-        <TextField id="address2" label="Apartment, suite or unit" autoComplete="address-line2" maxLength={100} value={v.address2} onChange={(x) => update("address2", x)} error={errors.address2} className="sm:col-span-2" />
         <TextField id="city" label="City" autoComplete="address-level2" maxLength={50} value={v.city} onChange={(x) => update("city", x)} error={errors.city} required className="sm:col-span-2" />
         <SelectField id="state" label="State" autoComplete="address-level1" options={US_STATES} value={v.state} onChange={(x) => update("state", x)} error={errors.state} required />
         <TextField id="postalCode" label="ZIP code" inputMode="numeric" autoComplete="postal-code" maxLength={5} placeholder="12345" value={v.postalCode} onChange={(x) => update("postalCode", x.replace(/\D/g, ""))} error={errors.postalCode} required />

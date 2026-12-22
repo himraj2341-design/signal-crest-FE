@@ -30,22 +30,21 @@ const pick = (options: readonly { value: string; label: string }[], v: string) =
 const months = (v: string) => (v ? `${v} month${v === "1" ? "" : "s"}` : "—");
 
 function rowsFor(data: LoanFormData): Row[][] {
-  const { personal: p, address: a, loan: l, employment: e, banking: b, consent: c } = data;
+  const { personal: p, address: a, loan: l, employment: e, banking: b } = data;
   return [
     [
-      ["Name", [p.firstName, p.middleName, p.lastName].filter((x) => x.trim()).join(" ")],
+      ["Name", [p.firstName, p.lastName].filter((x) => x.trim()).join(" ")],
       ["Email", show(p.email)],
       ["Mobile phone", show(p.phone)],
-      ["Home phone", show(p.homePhone)],
       ["Best time to call", pick(BEST_TIME_TO_CALL, p.bestTimeToCall)],
       ["Social Security number", maskTail(p.ssn)],
-      ["Date of birth", date(p.dateOfBirth)],
+      ["Date of birth", show(p.dateOfBirth)],
       ["Gender", pick(GENDERS, p.gender)],
       ["Driver's license", `${show(p.driversLicense)}${p.driversLicenseState ? ` (${p.driversLicenseState})` : ""}`],
       ["Military", pick(YES_NO, p.isMilitary)],
     ],
     [
-      ["Address", [a.address1, a.address2].filter((x) => x.trim()).join(", ") || "—"],
+      ["Address", show(a.address1)],
       ["City, state, ZIP", `${show(a.city)}, ${a.state ? labelFor(US_STATES, a.state) : "—"} ${a.postalCode}`],
       ["Residence", pick(RESIDENCE_TYPES, a.residenceType)],
       ["Time at address", months(a.monthsAtResidence)],
@@ -54,9 +53,7 @@ function rowsFor(data: LoanFormData): Row[][] {
       ["Loan amount", money(l.loanAmount)],
       ["Purpose", pick(LOAN_PURPOSES, l.loanPurpose)],
       ["Credit rating", pick(CREDIT_RATINGS, l.creditRating)],
-      ["Unsecured debt", money(l.debtAmount)],
       ["Owns a vehicle", pick(YES_NO, l.ownVehicle)],
-      ["Co-signer", pick(YES_NO, l.hasCosigner)],
     ],
     [
       ["Income source", pick(INCOME_SOURCES, e.incomeSource)],
@@ -66,9 +63,7 @@ function rowsFor(data: LoanFormData): Row[][] {
       ["Employer", show(e.employerName)],
       ["Position", show(e.employmentPosition)],
       ["Time employed", months(e.monthsEmployed)],
-      ["Hire date", date(e.employmentHireDate)],
-      ["Work phone", `${show(e.workPhone)}${e.workPhoneExtension ? ` ext. ${e.workPhoneExtension}` : ""}`],
-      ["Employer address", [e.employerAddress, e.employerCity, e.employerState, e.employerPostalCode].filter((x) => x.trim()).join(", ") || "—"],
+      ["Work phone", show(e.workPhone)],
     ],
     [
       ["Bank", show(b.bankName)],
@@ -77,19 +72,6 @@ function rowsFor(data: LoanFormData): Row[][] {
       ["Account type", pick(ACCOUNT_TYPES, b.accountType)],
       ["Direct deposit", pick(YES_NO, b.directDeposit)],
       ["Time with bank", months(b.monthsAtBank)],
-    ],
-    [
-      [
-        "Additional offers",
-        [
-          c.debtOptIn && "Debt relief",
-          c.creditScoreOptIn && "Credit score",
-          c.creditRepairOptIn && "Credit repair",
-          c.creditReportOptIn && "Credit report",
-        ]
-          .filter(Boolean)
-          .join(", ") || "None selected",
-      ],
     ],
   ];
 }

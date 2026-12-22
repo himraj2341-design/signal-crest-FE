@@ -34,7 +34,7 @@ export function FormProgress({ current, furthest, onJump }: FormProgressProps) {
       </div>
 
       {/* Full stepper from tablet up */}
-      <ol className="hidden gap-2 md:grid md:grid-cols-6">
+      <ol className="hidden gap-2 md:grid md:grid-cols-5">
         {STEPS.map((step, i) => {
           const done = i < current || onReview;
           const active = i === current;

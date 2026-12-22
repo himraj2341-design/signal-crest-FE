@@ -1,9 +1,8 @@
 import type { LoanApplicationPayload, LoanFormData, YesNo } from "@/types/loan";
-import { digitsOnly, parseAmount } from "@/lib/validation";
+import { digitsOnly, parseAmount, usDateToIso } from "@/lib/validation";
 
 const opt = (v: string) => (v.trim() ? v.trim() : undefined);
 const yes = (v: YesNo) => v === "yes";
-const optYes = (v: YesNo) => (v ? v === "yes" : undefined);
 const phone = (v: string) => {
   const d = digitsOnly(v);
   return d.length === 11 && d.startsWith("1") ? d.slice(1) : d;
@@ -22,13 +21,11 @@ export function toLoanApplicationPayload(data: LoanFormData): LoanApplicationPay
 
   return {
     firstName: p.firstName.trim(),
-    middleName: opt(p.middleName),
     lastName: p.lastName.trim(),
     email: p.email.trim().toLowerCase(),
     phone: phone(p.phone),
-    homePhone: p.homePhone.trim() ? phone(p.homePhone) : undefined,
     ssn: digitsOnly(p.ssn),
-    dateOfBirth: p.dateOfBirth,
+    dateOfBirth: usDateToIso(p.dateOfBirth),
     gender: p.gender as LoanApplicationPayload["gender"],
     driversLicense: p.driversLicense.trim().toUpperCase(),
     driversLicenseState: p.driversLicenseState,
@@ -36,7 +33,6 @@ export function toLoanApplicationPayload(data: LoanFormData): LoanApplicationPay
     bestTimeToCall: opt(p.bestTimeToCall),
 
     address1: a.address1.trim(),
-    address2: opt(a.address2),
     city: a.city.trim(),
     state: a.state,
     postalCode: a.postalCode.trim(),
@@ -46,20 +42,12 @@ export function toLoanApplicationPayload(data: LoanFormData): LoanApplicationPay
     loanAmount: parseAmount(l.loanAmount),
     loanPurpose: l.loanPurpose as LoanApplicationPayload["loanPurpose"],
     creditRating: l.creditRating as LoanApplicationPayload["creditRating"],
-    debtAmount: l.debtAmount.trim() ? parseAmount(l.debtAmount) : undefined,
     ownVehicle: yes(l.ownVehicle),
-    hasCosigner: optYes(l.hasCosigner),
 
     employerName: e.employerName.trim(),
     employmentPosition: e.employmentPosition.trim(),
     monthsEmployed: Number(e.monthsEmployed),
-    employmentHireDate: opt(e.employmentHireDate),
     workPhone: phone(e.workPhone),
-    workPhoneExtension: opt(e.workPhoneExtension),
-    employerAddress: opt(e.employerAddress),
-    employerCity: opt(e.employerCity),
-    employerState: opt(e.employerState),
-    employerPostalCode: opt(e.employerPostalCode),
     incomeSource: e.incomeSource as LoanApplicationPayload["incomeSource"],
     monthlyNetIncome: parseAmount(e.monthlyNetIncome),
     payFrequency: e.payFrequency as LoanApplicationPayload["payFrequency"],
@@ -73,10 +61,6 @@ export function toLoanApplicationPayload(data: LoanFormData): LoanApplicationPay
     directDeposit: yes(b.directDeposit),
     monthsAtBank: Number(b.monthsAtBank),
 
-    debtOptIn: c.debtOptIn,
-    creditScoreOptIn: c.creditScoreOptIn,
-    creditRepairOptIn: c.creditRepairOptIn,
-    creditReportOptIn: c.creditReportOptIn,
     consent: true,
     trustedFormCertificateUrl: opt(c.trustedFormCertificateUrl),
     landingPageUrl: c.landingPageUrl,

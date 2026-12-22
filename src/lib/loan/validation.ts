@@ -11,6 +11,7 @@ import {
   isWholeNumber,
   parseAmount,
   todayIso,
+  usDateToIso,
 } from "@/lib/validation";
 
 // Freshway: letters, spaces, hyphens and apostrophes, 1–50 characters.
@@ -44,7 +45,6 @@ const validators: { [S in SectionKey]: Validator<S> } = {
     const e: FieldErrors = {};
     if (blank(v.firstName)) e.firstName = "Please enter your first name.";
     else if (!NAME_RE.test(v.firstName.trim())) e.firstName = "Use letters, spaces, hyphens or apostrophes only.";
-    if (v.middleName.trim() && !NAME_RE.test(v.middleName.trim())) e.middleName = "Use letters, spaces, hyphens or apostrophes only.";
     if (blank(v.lastName)) e.lastName = "Please enter your last name.";
     else if (!NAME_RE.test(v.lastName.trim())) e.lastName = "Use letters, spaces, hyphens or apostrophes only.";
 
@@ -53,15 +53,16 @@ const validators: { [S in SectionKey]: Validator<S> } = {
 
     if (blank(v.phone)) e.phone = "Please enter your mobile phone number.";
     else if (!isValidUsPhone(v.phone)) e.phone = "Enter a valid 10-digit US phone number.";
-    if (v.homePhone.trim() && !isValidUsPhone(v.homePhone)) e.homePhone = "Enter a valid 10-digit US phone number, or leave this blank.";
 
     if (blank(v.ssn)) e.ssn = "Please enter your Social Security number.";
     else if (!isValidSsn(v.ssn)) e.ssn = "Enter a valid 9-digit Social Security number.";
 
-    if (!v.dateOfBirth) e.dateOfBirth = "Please enter your date of birth.";
-    else if (v.dateOfBirth >= todayIso()) e.dateOfBirth = "Date of birth must be in the past.";
-    else if (ageOn(v.dateOfBirth) < 18) e.dateOfBirth = "You must be at least 18 years old to apply.";
-    else if (ageOn(v.dateOfBirth) > 110) e.dateOfBirth = "Please check the year of your date of birth.";
+    const dob = usDateToIso(v.dateOfBirth);
+    if (blank(v.dateOfBirth)) e.dateOfBirth = "Please enter your date of birth.";
+    else if (!dob) e.dateOfBirth = "Enter a valid date as MM/DD/YYYY, like 04/18/1990.";
+    else if (dob >= todayIso()) e.dateOfBirth = "Date of birth must be in the past.";
+    else if (ageOn(dob) < 18) e.dateOfBirth = "You must be at least 18 years old to apply.";
+    else if (ageOn(dob) > 110) e.dateOfBirth = "Please check the year of your date of birth.";
 
     choose(e, "gender", v.gender, "a gender");
     if (blank(v.driversLicense)) e.driversLicense = "Please enter your driver's license or state ID number.";
@@ -69,7 +70,6 @@ const validators: { [S in SectionKey]: Validator<S> } = {
     choose(e, "driversLicenseState", v.driversLicenseState, "the issuing state");
     choose(e, "isMilitary", v.isMilitary, "an answer");
     maxLength(e, "firstName", v.firstName, 50);
-    maxLength(e, "middleName", v.middleName, 50);
     maxLength(e, "lastName", v.lastName, 50);
     maxLength(e, "email", v.email, 254);
     return e;
@@ -85,7 +85,6 @@ const validators: { [S in SectionKey]: Validator<S> } = {
     choose(e, "residenceType", v.residenceType, "whether you own or rent");
     months(e, "monthsAtResidence", v.monthsAtResidence, "how long you have lived here", 0, 1000);
     maxLength(e, "address1", v.address1, 100);
-    maxLength(e, "address2", v.address2, 100);
     maxLength(e, "city", v.city, 50);
     return e;
   },
@@ -99,11 +98,6 @@ const validators: { [S in SectionKey]: Validator<S> } = {
       e.loanAmount = `Loan amount must be between $${LOAN_AMOUNT.min.toLocaleString("en-US")} and $${LOAN_AMOUNT.max.toLocaleString("en-US")}.`;
     choose(e, "loanPurpose", v.loanPurpose, "a loan purpose");
     choose(e, "creditRating", v.creditRating, "your estimated credit rating");
-    if (v.debtAmount.trim()) {
-      const debt = parseAmount(v.debtAmount);
-      if (Number.isNaN(debt) || debt < 0) e.debtAmount = "Enter a dollar amount, like 8000, or leave this blank.";
-      else if (debt > 99_999_999) e.debtAmount = "That amount is too large. Please check it.";
-    }
     choose(e, "ownVehicle", v.ownVehicle, "an answer");
     return e;
   },
@@ -113,11 +107,8 @@ const validators: { [S in SectionKey]: Validator<S> } = {
     requireText(e, "employerName", v.employerName, "your employer or income source");
     requireText(e, "employmentPosition", v.employmentPosition, "your position or job title");
     months(e, "monthsEmployed", v.monthsEmployed, "how long you have been employed", 1, 1000);
-    if (v.employmentHireDate && v.employmentHireDate > todayIso()) e.employmentHireDate = "Hire date cannot be in the future.";
     if (blank(v.workPhone)) e.workPhone = "Please enter a work phone number.";
     else if (!isValidUsPhone(v.workPhone)) e.workPhone = "Enter a valid 10-digit US phone number.";
-    if (v.workPhoneExtension.trim() && !/^\d{1,10}$/.test(v.workPhoneExtension.trim())) e.workPhoneExtension = "Use up to 10 digits.";
-    if (v.employerPostalCode.trim() && !isValidZip(v.employerPostalCode)) e.employerPostalCode = "Enter a 5-digit ZIP code, or leave this blank.";
     choose(e, "incomeSource", v.incomeSource, "your main source of income");
 
     const income = parseAmount(v.monthlyNetIncome);
@@ -134,8 +125,6 @@ const validators: { [S in SectionKey]: Validator<S> } = {
     else if (v.payDate1 && v.payDate2 <= v.payDate1) e.payDate2 = "This must be after your next pay date.";
     maxLength(e, "employerName", v.employerName, 100);
     maxLength(e, "employmentPosition", v.employmentPosition, 50);
-    maxLength(e, "employerAddress", v.employerAddress, 100);
-    maxLength(e, "employerCity", v.employerCity, 50);
     return e;
   },
 
@@ -154,7 +143,7 @@ const validators: { [S in SectionKey]: Validator<S> } = {
     return e;
   },
 
-  // Step 6 holds only optional offers. Consent is checked on the review screen, next to Submit.
+  // Consent is not a step: it is checked on the review screen, next to Submit.
   consent() {
     return {};
   },

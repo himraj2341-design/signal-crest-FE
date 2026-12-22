@@ -30,9 +30,7 @@ export function LoanInformation({ values: v, errors, update }: StepProps<"loan">
 
       <FieldGroup title="Your credit">
         <SelectField id="creditRating" label="Estimated credit rating" options={CREDIT_RATINGS} value={v.creditRating} onChange={(x) => update("creditRating", x as typeof v.creditRating)} error={errors.creditRating} hint="Your best estimate is fine." required />
-        <TextField id="debtAmount" label="Total unsecured debt" inputMode="numeric" prefix="$" placeholder="0" value={v.debtAmount} onChange={(x) => update("debtAmount", x.replace(/[^\d,]/g, ""))} error={errors.debtAmount} hint="Credit cards, medical bills and other unsecured balances." />
         <ChoiceGroup id="ownVehicle" label="Do you own a vehicle?" options={YES_NO} value={v.ownVehicle} onChange={(x) => update("ownVehicle", x as typeof v.ownVehicle)} error={errors.ownVehicle} required />
-        <ChoiceGroup id="hasCosigner" label="Do you have a co-signer?" options={YES_NO} value={v.hasCosigner} onChange={(x) => update("hasCosigner", x as typeof v.hasCosigner)} error={errors.hasCosigner} />
       </FieldGroup>
     </div>
   );
