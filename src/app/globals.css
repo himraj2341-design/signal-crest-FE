@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/*
+ * Signal Crest Media — design tokens
+ * Plum (trust, depth) · Marigold (signal, action) · Lavender paper (calm, editorial)
+ */
+@theme {
+  --color-paper: #f7f5fa;
+  --color-paper-2: #efebf5;
+  --color-surface: #ffffff;
+
+  --color-plum-950: #1b0f24;
+  --color-plum-900: #2a1838;
+  --color-plum-800: #3a2350;
+  --color-plum-700: #4d3166;
+  --color-plum-500: #7c5d96;
+  --color-plum-300: #b8a5cc;
+
+  --color-lavender-200: #e2d9ee;
+  --color-lavender-100: #eee8f6;
+
+  --color-marigold: #eaa53c;
+  --color-marigold-600: #c9851a;
+  --color-marigold-100: #fbecd2;
+
+  --color-ink: #1d1624;
+  --color-ink-2: #3b3343;
+  --color-muted: #655c6f;
+  --color-line: #e2dce9;
+  --color-line-strong: #cfc6da;
+
+  --color-danger: #b42318;
+  --color-danger-50: #fdf0ee;
+
+  --font-serif: var(--font-dm-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem);
+  --text-display--line-height: 1.02;
+  --text-title: clamp(2.1rem, 1.5rem + 2.3vw, 3.4rem);
+  --text-title--line-height: 1.06;
+
+  --shadow-lift: 0 1px 2px rgb(42 24 56 / 0.06), 0 12px 32px -12px rgb(42 24 56 / 0.18);
+  --shadow-float: 0 2px 4px rgb(42 24 56 / 0.06), 0 28px 60px -24px rgb(42 24 56 / 0.35);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-marigold-100);
+    color: var(--color-plum-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-marigold-600);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* Scroll reveal — toggled by the <Reveal> component */
+@utility reveal {
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.8s var(--ease-out-soft),
+    translate 0.8s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+
+  &[data-shown="true"] {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Hero entrance that runs before hydration */
+@utility enter {
+  animation: enter 0.9s var(--ease-out-soft) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+/* Arc strokes drawing in */
+@utility draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.6s var(--ease-out-soft) forwards;
+  animation-delay: var(--draw-delay, 200ms);
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    translate: 12px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@utility step-in {
+  animation: step-in 0.45s var(--ease-out-soft) both;
+}
